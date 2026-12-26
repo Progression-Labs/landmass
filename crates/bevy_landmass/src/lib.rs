@@ -227,6 +227,14 @@ impl<CS: CoordinateSystem> Archipelago<CS> {
     }
   }
 
+  /// How many islands have their nav mesh in the archipelago. An island entity
+  /// whose [`NavMeshHandle`] is missing or not loaded yet is not among them, so
+  /// points on it can't be sampled: this tells "off the nav mesh" from "the
+  /// nav mesh isn't here yet".
+  pub fn island_count(&self) -> usize {
+    self.islands.len()
+  }
+
   /// Gets the agent options.
   pub fn get_agent_options(&self) -> &ArchipelagoOptions<CS> {
     &self.archipelago.archipelago_options
